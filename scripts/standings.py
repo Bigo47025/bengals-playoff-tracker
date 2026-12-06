@@ -3,7 +3,7 @@
 
 Input : data/scores.csv  (columns: week,date,home,away,home_score,away_score,status)
         data/teams.csv   (abbr,name,conference,division)
-Output: data/standings.json (what the web page shows) and a short text summary.
+Output: data/standings.json and data/standings.js (what the web page shows) and a short text summary.
 
 Usage:
     python3 scripts/standings.py                          # data/scores.csv -> data/standings.json
@@ -201,6 +201,8 @@ def main():
     teams = load_teams(ROOT / "data" / "teams.csv")
     data = compute(teams, load_games(scores))
     out.write_text(json.dumps(data, indent=1) + "\n")
+    # Same data as a script tag, so the page can draw before first paint (no layout jump).
+    out.with_suffix(".js").write_text("window.STANDINGS = " + json.dumps(data, separators=(",", ":")) + ";\n")
     b = data["bengals"]
     print(f"{b['name']}: {b['record']}  AFC seed {b['afc_seed']}  division rank {b['division_rank']}")
     print(f"Games counted: {data['games_final']} of {data['games_total']}  (through {data['last_final_date']})")

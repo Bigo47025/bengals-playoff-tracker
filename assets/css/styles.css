@@ -83,3 +83,9 @@ footer { max-width: 980px; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; color: v
   .two { grid-template-columns: 1fr; }
   th, td { padding: 0.5rem 0.4rem; font-size: 0.85rem; }
 }
+
+/* Layout stability: reserve the first screen so content drawn by JavaScript does not push the footer up and down (CLS). */
+main{min-height:100vh;min-height:100svh}
+
+/* Layout stability: keep room for the two-line "as of" note on phones while standings load. */
+@media (max-width: 520px) { #asof { min-height: 3em; } }

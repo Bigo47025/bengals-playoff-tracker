@@ -18,8 +18,7 @@ function fmtDate(iso) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-fetch("data/standings.json")
-  .then((r) => r.json())
+(window.STANDINGS ? Promise.resolve(window.STANDINGS) : fetch("data/standings.json").then((r) => r.json()))
   .then((d) => {
     const b = d.bengals;
     $("asof").textContent =

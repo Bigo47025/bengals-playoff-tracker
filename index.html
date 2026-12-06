@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="expect" href="#ready-mark" blocking="render">
 </head>
 <body>
   <header class="hero">
@@ -26,7 +27,7 @@
     <h1>Bengals Playoff Picture</h1>
     <p class="sub" id="asof">Loading standings…</p>
 
-    <div class="stats" id="stats" aria-live="polite"></div>
+    <div class="stats" id="stats" aria-live="polite"><div class="stat"><span>Record</span><strong>–</strong></div><div class="stat"><span>AFC seed</span><strong>–</strong></div><div class="stat"><span>AFC North</span><strong>–</strong></div><div class="stat"><span>Games left</span><strong>–</strong></div><div class="stat"><span>Division magic #</span><strong>–</strong></div></div>
   </header>
 
   <main>
@@ -68,6 +69,8 @@
     <p>Fan-made. Not affiliated with, or endorsed by, the NFL or the Cincinnati Bengals. Team names are used only to identify teams.</p>
   </footer>
 
+  <script src="data/standings.js"></script>
   <script src="assets/js/app.js"></script>
+  <div id="ready-mark" hidden></div>
 </body>
 </html>
