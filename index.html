@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengals 2026 Playoff Picture</title>
+  <meta name="description" content="A fan-made Cincinnati Bengals 2026 playoff picture: AFC seeds, the AFC North race, and the Bengals' remaining schedule, computed from public game scores.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">2026 season · fan-made tracker</p>
+    <h1>Bengals Playoff Picture</h1>
+    <p class="sub" id="asof">Loading standings…</p>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Bengals' remaining schedule</h2>
+      <ol class="sched" id="sched"></ol>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2>AFC playoff seeds</h2>
+        <table id="afc"></table>
+      </div>
+      <div>
+        <h2>AFC North</h2>
+        <table id="north"></table>
+        <h2 class="spaced">Next in line</h2>
+        <table id="hunt"></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>NFC playoff seeds</h2>
+      <table id="nfc"></table>
+    </section>
+
+    <section class="notes">
+      <h2>How this is computed</h2>
+      <ul>
+        <li>Scores come from <a href="https://www.espn.com/nfl/scoreboard">ESPN's public scoreboard feed</a>, saved in <code>data/scores.csv</code>.</li>
+        <li><code>scripts/standings.py</code> reads that file and writes <code>data/standings.json</code>, which this page displays. <a href="https://github.com/Bigo47025/bengals-playoff-tracker">See the code</a>.</li>
+        <li><strong>Simplified tiebreakers:</strong> win percentage, head to head among the tied teams, division record, conference record, then point differential. The real NFL rules have more steps, so treat close races as too close to call.</li>
+        <li>The division "magic number" is 17 + 1 − Bengals wins − the second-place team's losses. It ignores tiebreakers.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fan-made. Not affiliated with, or endorsed by, the NFL or the Cincinnati Bengals. Team names are used only to identify teams.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Bengals Playoff Picture">
+  <defs>
+    <pattern id="stripes" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <rect width="12" height="24" fill="#fb4f14" fill-opacity="0.10"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" fill="#0d0d0f"/>
+  <rect width="1200" height="300" fill="url(#stripes)"/>
+  <rect x="0" y="286" width="1200" height="14" fill="#fb4f14"/>
+  <text x="70" y="140" font-family="Impact, 'Arial Narrow', sans-serif" font-size="92" fill="#f4f1ea" letter-spacing="2">BENGALS PLAYOFF PICTURE</text>
+  <text x="72" y="190" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#a7a39a">2026 standings, seeds, and remaining schedule, computed from public scores</text>
+  <text x="72" y="248" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2" fill="#fb4f14">FAN-MADE · NOT AFFILIATED WITH THE NFL OR THE CINCINNATI BENGALS</text>
+</svg>
